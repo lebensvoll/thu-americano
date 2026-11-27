@@ -1900,7 +1900,7 @@ ${rrSetupHtml()}
   updateFormatUI();
 
   wrap.querySelector('#addPlayer').addEventListener('click', ()=>{
-    if(state.players.length >= 24) return;
+    if(state.players.length >= 72) return;
     state.players.push('');
     saveState();
     renderPlayers();
