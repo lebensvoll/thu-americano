@@ -399,6 +399,11 @@
   }
   .hero-credit{font-size:11px; color:var(--muted); opacity:.5; letter-spacing:.02em; text-decoration:none;}
   .hero-credit:hover{opacity:.8;}
+  .hero-credit-m{display:none;}
+  @media (max-width: 680px){
+    .hero-credit-d{display:none;}
+    .hero .actions .actions-utils .hero-credit-m{display:inline-flex; align-items:center; margin-left:auto; padding-right:2px; font-size:11.5px; line-height:28px; white-space:nowrap;}
+  }
   .hero-club-trigger{cursor:pointer; border-bottom:1px dashed transparent;}
   .hero-club-trigger:hover{border-bottom-color:var(--muted); color:var(--text);}
   .hero-club-empty{font-style:italic; opacity:.75;}
@@ -1148,6 +1153,7 @@ function openHelpModal(){
         <li><b>Fixed teams for Americano and Mexicano</b> &mdash; Team Americano and Team Mexicano keep the same pairs all tournament while opponents rotate or follow the standings.</li>
         <li><b>New podium</b> &mdash; a finished banner, a <b>Podium &amp; results</b> button and a pop-up with the top three plus the full final standings (and group tables / playoff results where played). Reopen the tournament from the banner, or just type a missed score.</li>
         <li><b>New themes</b> &mdash; <b>Padel Pa</b> and <b>Padel &amp; Brew</b>, and the theme picker is now one button with a list.</li>
+        <li><b>Up to 72 players</b> in Americano and Mexicano (was 24), on up to 16 courts.</li>
         <li>A compact format picker, Mexicano <b>Shuffle</b> mode, fairer rests in Americano and planned-ahead rounds you can add later.</li>
       </ul>
 
@@ -1156,6 +1162,16 @@ function openHelpModal(){
       <h4>Set up</h4>
       <p>Tap the title and the line under it (date &middot; club) at the top of the page to name your tournament and venue &mdash; do this before sharing the page, or a reminder banner will keep nagging you.</p>
       <p>Choose a <b>format</b> &mdash; Americano, Mexicano or Round Robin &mdash; and for Americano and Mexicano choose <b>Players</b>: <b>Individual</b> (partners change) or <b>Fixed teams</b>. Tap <b>More</b> next to the one-line description to jump here. Add players (8&ndash;12 works best for individual play), then set the total points per match, number of courts, and how long you want the session to run. The recommendation line suggests how many rounds fit that time &mdash; it&rsquo;s an approximation, you can override it.</p>
+
+      <h4>Limits</h4>
+      <ul class="faq-list">
+        <li><b>Americano &amp; Mexicano (individual)</b> &mdash; 4 to <b>72 players</b>.</li>
+        <li><b>Team Americano, Team Mexicano &amp; Round Robin</b> &mdash; up to <b>16 teams</b> (32 players); at least 2 teams, 3 for Round Robin. Round Robin: 1&ndash;4 groups.</li>
+        <li><b>Courts</b> &mdash; 1 to 16, so up to 64 players are on court at once; everyone else rests in a fair rotation (with 72 players on 16 courts, 8 rest each round).</li>
+        <li><b>Rounds</b> &mdash; 1 to 32 at setup; <b>+ Add round</b> adds more at any time.</li>
+        <li><b>Scoring</b> &mdash; 8 to 32 points per match; Round Robin games mode: first to 4&ndash;9.</li>
+        <li><b>Playoff</b> &mdash; quarterfinals need 16 players with results (8 teams in team modes), semifinals or the final stage 8 players (4 teams).</li>
+      </ul>
 
       <h4>Run the rounds</h4>
       <p>Tap a score box and type one team's score &mdash; the other side fills in automatically to reach the points target. The leaderboard updates instantly, and every entry is <b>saved to this device</b> the moment you type it.</p>
@@ -1600,6 +1616,11 @@ function escapeHtml(s){
 const DEFAULT_TOURNAMENT_NAME = 'Tournament Name Here';
 const DEFAULT_CLUB_NAME = 'Enter your Club or Venue Name';
 
+// "🎾 Padel Runner" link to the developer's Instagram. Desktop: under the
+// header buttons. Phone: the same link sits at the right end of the theme row.
+function heroCreditHtml(phone){
+  return `<a class="hero-credit${phone ? ' hero-credit-m' : ' hero-credit-d'}" href="https://instagram.com/olegprachuk" target="_blank" rel="noopener">🎾 Padel Runner</a>`;
+}
 function heroTitleHtml(){
   const ph = state.tournamentName === DEFAULT_TOURNAMENT_NAME ? ' class="hero-ph"' : '';
   return `<h1 id="hTitle"${ph} title="Click to rename">${escapeHtml(state.tournamentName)}</h1>`;
@@ -1683,11 +1704,12 @@ function renderSetup(){
           <span class="actions-utils">
             ${themeSegHtml()}
             <button type="button" class="info-icon" id="helpBtn" aria-label="How to use">i</button>
+            ${heroCreditHtml(true)}
           </span>
           <button id="importBtnSetup" class="small ghost">Import tournament</button>
           <input type="file" id="importFileSetup" accept="application/json" style="display:none;" />
         </div>
-        <a class="hero-credit" href="https://instagram.com/olegprachuk" target="_blank" rel="noopener">🎾 Padel Runner &mdash; Developed by Oleg Prachuk</a>
+        ${heroCreditHtml()}
       </div>
     </div>
     <div class="container">
@@ -2893,6 +2915,7 @@ function renderPlaying(){
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h4"/></svg>
               </button>
             </span>
+            ${heroCreditHtml(true)}
           </span>
           <button id="exportBtn" class="small ghost">Export</button>
           <button id="importBtn" class="small ghost">Import</button>
@@ -2903,7 +2926,7 @@ function renderPlaying(){
           <button id="resetResultsBtn" class="small ghost">Reset results</button>
           <button id="newTournament" class="warn small">New tournament</button>
         </div>
-        <a class="hero-credit" href="https://instagram.com/olegprachuk" target="_blank" rel="noopener">🎾 Padel Runner &mdash; Developed by Oleg Prachuk</a>
+        ${heroCreditHtml()}
       </div>
     </div>
     <div class="container">
