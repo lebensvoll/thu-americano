@@ -1152,6 +1152,9 @@ const THEMES = ['xmas', 'default', 'graphite', 'sakura', 'padelpa', 'pnb'];
 const THEME_LABELS = {xmas:'Christmas', default:'Sterling', graphite:'Graphite', sakura:'Sakura', padelpa:'Padel Pa', pnb:'Padel & Brew'};
 const THEME_COLORS = {xmas:'#06120e', default:'#15201b', graphite:'#191b1f', sakura:'#0f0812', padelpa:'#050c1d', pnb:'#070d24'};
 let theme = THEMES.includes(localStorage.getItem(THEME_KEY)) ? localStorage.getItem(THEME_KEY) : 'xmas';
+// Christmas 2026: switch everyone to the Christmas theme once (also those who
+// had picked another theme before); after that their own choice is kept.
+try{ if(!localStorage.getItem('padel_runner_xmas2026')){ localStorage.setItem('padel_runner_xmas2026','1'); theme = 'xmas'; localStorage.setItem(THEME_KEY, theme); } }catch(e){}
 // Mobile-only: leaderboard starts collapsed so the rounds (where scores are
 // actually entered) aren't pushed below a long player list. Desktop ignores
 // this entirely (sticky sidebar there instead) — see the lb-toggle CSS.
