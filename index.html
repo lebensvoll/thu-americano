@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#15201b">
+<meta name="theme-color" content="#06120e">
 <title>Padel Runner — Free Padel Tournament Web App (Americano, Mexicano, Round Robin)</title>
 <meta name="description" content="Padel Runner is a free padel tournament web app (web tool) for Americano, Mexicano and Round Robin — rotating partners or fixed teams, 1–4 groups with an overall table, live leaderboard, playoff bracket and podium. Runs in any browser, works offline, no sign-up or download. By Oleg Prachuk">
 <meta name="keywords" content="padel runner, padel runner web app, padel tournament web app, padel web tool, padel tournament app, americano padel, mexicano padel, round robin padel, team americano, padel group stage, padel leaderboard, padel bracket, padel scheduler">
@@ -358,6 +358,95 @@
   :root[data-theme="padelpa"] .played-badge{background:#ffffff; color:#2555aa;}
   :root[data-theme="padelpa"] .modal-overlay{background:rgba(3,8,20,.82);}
   :root[data-theme="padelpa"] .modal-box{background:#0d1a38; border-color:rgba(130,168,240,.28);}
+
+  /* ---------- CHRISTMAS — deep pine night, gold and cranberry, slow falling snow ---------- */
+  :root[data-theme="xmas"]{
+    --dark:#06120e;
+    --dark2:#0b1f18;
+    --panel:rgba(12,38,29,.52);
+    --panel2:rgba(20,56,42,.54);
+    --border:rgba(233,196,106,.18);
+    --text:#f6f1e4;
+    --muted:#a2b5aa;
+    --accent:#e9c46a;
+    --accent-dark:#b8913a;
+    --accent-light:#f6dc9a;
+    --sage:#f2dba6;
+    --ink:#1b1305;
+    --danger:#ff6b6b;
+    --xm-red:#c8283c;
+    --placeholder-alert:#ff9a8a;
+    --beacon:233 196 106; --beacon-fg:#fbeac0; --beacon-fg-hover:#fff6df;
+  }
+  :root[data-theme="xmas"] body{
+    background:
+      radial-gradient(60% 45% at 94% -8%, rgba(200,40,60,.34), transparent 66%),
+      radial-gradient(40% 30% at 8% 0%, rgba(233,196,106,.10), transparent 70%),
+      radial-gradient(60% 50% at -8% 108%, rgba(26,120,80,.30), transparent 70%),
+      radial-gradient(120% 95% at 50% 45%, transparent 40%, rgba(2,6,4,.70) 100%),
+      linear-gradient(180deg, #0b241b 0%, #06120e 55%, #040b08 100%);
+    background-attachment:fixed;
+  }
+  /* two snow layers: fine fast flakes + big soft slow ones (GPU transform, seamless tile loop) */
+  :root[data-theme="xmas"] body::before,
+  :root[data-theme="xmas"] body::after{
+    opacity:1; background-repeat:repeat; will-change:transform;
+  }
+  :root[data-theme="xmas"] body::before{
+    top:-260px; opacity:.78;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='84' cy='39' r='1.1' opacity='0.39'/%3E%3Ccircle cx='139' cy='95' r='0.6' opacity='0.60'/%3E%3Ccircle cx='10' cy='113' r='0.7' opacity='0.40'/%3E%3Ccircle cx='110' cy='215' r='0.7' opacity='0.46'/%3E%3Ccircle cx='163' cy='246' r='1.1' opacity='0.55'/%3E%3Ccircle cx='254' cy='12' r='1.3' opacity='0.49'/%3E%3Ccircle cx='38' cy='31' r='0.8' opacity='0.76'/%3E%3Ccircle cx='47' cy='151' r='1.1' opacity='0.54'/%3E%3Ccircle cx='142' cy='16' r='0.6' opacity='0.45'/%3E%3Ccircle cx='177' cy='111' r='0.9' opacity='0.64'/%3E%3Ccircle cx='118' cy='78' r='1.2' opacity='0.70'/%3E%3Ccircle cx='63' cy='149' r='1.0' opacity='0.79'/%3E%3Ccircle cx='190' cy='75' r='1.4' opacity='0.41'/%3E%3Ccircle cx='109' cy='197' r='0.7' opacity='0.59'/%3E%3Ccircle cx='10' cy='174' r='1.2' opacity='0.64'/%3E%3Ccircle cx='228' cy='82' r='1.2' opacity='0.65'/%3E%3Ccircle cx='151' cy='119' r='1.3' opacity='0.82'/%3E%3Ccircle cx='123' cy='173' r='0.6' opacity='0.70'/%3E%3Ccircle cx='168' cy='258' r='1.3' opacity='0.49'/%3E%3Ccircle cx='100' cy='174' r='0.6' opacity='0.58'/%3E%3Ccircle cx='44' cy='30' r='0.6' opacity='0.73'/%3E%3Ccircle cx='34' cy='64' r='0.9' opacity='0.79'/%3E%3Ccircle cx='21' cy='117' r='1.0' opacity='0.79'/%3E%3Ccircle cx='213' cy='225' r='0.8' opacity='0.56'/%3E%3Ccircle cx='93' cy='230' r='1.4' opacity='0.43'/%3E%3Ccircle cx='46' cy='60' r='0.8' opacity='0.59'/%3E%3Ccircle cx='153' cy='68' r='0.6' opacity='0.56'/%3E%3Ccircle cx='96' cy='147' r='1.4' opacity='0.70'/%3E%3Ccircle cx='134' cy='161' r='1.1' opacity='0.38'/%3E%3Ccircle cx='234' cy='203' r='1.3' opacity='0.75'/%3E%3Ccircle cx='102' cy='104' r='0.7' opacity='0.67'/%3E%3Ccircle cx='16' cy='18' r='0.8' opacity='0.43'/%3E%3Ccircle cx='88' cy='14' r='0.6' opacity='0.43'/%3E%3Ccircle cx='26' cy='95' r='0.6' opacity='0.79'/%3E%3C/g%3E%3C/svg%3E");
+    animation:xmSnowA 22s linear infinite;
+  }
+  :root[data-theme="xmas"] body::after{
+    top:-520px; opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='0.9'/%3E%3C/filter%3E%3Cg fill='%23fff' filter='url(%23b)'%3E%3Ccircle cx='319' cy='77' r='2.2' opacity='0.37'/%3E%3Ccircle cx='189' cy='64' r='3.0' opacity='0.60'/%3E%3Ccircle cx='242' cy='252' r='1.9' opacity='0.29'/%3E%3Ccircle cx='178' cy='138' r='3.0' opacity='0.31'/%3E%3Ccircle cx='12' cy='495' r='2.5' opacity='0.30'/%3E%3Ccircle cx='282' cy='14' r='2.5' opacity='0.59'/%3E%3Ccircle cx='449' cy='362' r='2.2' opacity='0.38'/%3E%3Ccircle cx='87' cy='401' r='2.5' opacity='0.52'/%3E%3Ccircle cx='171' cy='116' r='2.9' opacity='0.59'/%3E%3Ccircle cx='443' cy='419' r='2.9' opacity='0.51'/%3E%3Ccircle cx='118' cy='269' r='2.3' opacity='0.26'/%3E%3Ccircle cx='15' cy='145' r='2.2' opacity='0.49'/%3E%3Ccircle cx='497' cy='233' r='3.1' opacity='0.60'/%3E%3Ccircle cx='497' cy='190' r='2.1' opacity='0.33'/%3E%3C/g%3E%3C/svg%3E");
+    animation:xmSnowB 46s linear infinite;
+  }
+  @keyframes xmSnowA{from{transform:translate3d(0,0,0);} to{transform:translate3d(0,260px,0);}}
+  @keyframes xmSnowB{from{transform:translate3d(0,0,0);} to{transform:translate3d(0,520px,0);}}
+  @media (prefers-reduced-motion: reduce){
+    :root[data-theme="xmas"] body::before, :root[data-theme="xmas"] body::after{animation:none;}
+  }
+  :root[data-theme="xmas"] #app{position:relative; z-index:1;}
+  :root[data-theme="xmas"] .hero,
+  :root[data-theme="xmas"] .card,
+  :root[data-theme="xmas"] .match,
+  :root[data-theme="xmas"] .format-btn,
+  :root[data-theme="xmas"] .rec-box,
+  :root[data-theme="xmas"] input,
+  :root[data-theme="xmas"] select,
+  :root[data-theme="xmas"] button:not(.primary):not(.accent):not(.warn){
+    backdrop-filter:blur(8px) saturate(1.25);
+    -webkit-backdrop-filter:blur(8px) saturate(1.25);
+  }
+  :root[data-theme="xmas"] .card,
+  :root[data-theme="xmas"] .match,
+  :root[data-theme="xmas"] .format-btn,
+  :root[data-theme="xmas"] .rec-box{
+    box-shadow:0 10px 30px rgba(0,6,3,.50), inset 0 1px 0 rgba(246,220,154,.08);
+  }
+  :root[data-theme="xmas"] .hero{
+    background:
+      radial-gradient(40% 120% at 100% 0%, rgba(233,196,106,.16), transparent 70%),
+      linear-gradient(115deg, rgba(160,24,46,.78) 0%, rgba(92,20,36,.55) 30%, rgba(14,58,40,.62) 62%, rgba(6,18,14,.30) 100%);
+    border-bottom:2px solid transparent;
+    border-image:linear-gradient(90deg, #c8283c, #e9c46a 35%, #f6dc9a 50%, #e9c46a 65%, #1f7a52) 1;
+  }
+  :root[data-theme="xmas"] .hero h1:not(.hero-ph){color:#ffffff; text-shadow:0 2px 18px rgba(233,196,106,.22);}
+  :root[data-theme="xmas"] .hero .sub{color:#f3dfb2;}
+  :root[data-theme="xmas"] button.primary,
+  :root[data-theme="xmas"] button.accent{background:linear-gradient(180deg, #f3d488, #e0b552); color:var(--ink); border-color:#e9c46a;}
+  :root[data-theme="xmas"] button.primary,
+  :root[data-theme="xmas"] button.accent,
+  :root[data-theme="xmas"] .badge{box-shadow:0 4px 20px rgba(233,196,106,.30);}
+  :root[data-theme="xmas"] .played-badge{background:var(--xm-red); color:#ffffff;}
+  :root[data-theme="xmas"] .section-title,
+  :root[data-theme="xmas"] .round-title{color:var(--accent);}
+  :root[data-theme="xmas"] .team.ko-winner,
+  :root[data-theme="xmas"] .rr-w{color:#f6dc9a;}
+  :root[data-theme="xmas"] .theme-pick .tp-dot{background:radial-gradient(circle at 35% 35%, #fff6df, #e9c46a 55%, #b8913a); box-shadow:0 0 10px rgba(233,196,106,.7);}
+  :root[data-theme="xmas"] .modal-overlay{background:rgba(2,8,5,.84);}
+  :root[data-theme="xmas"] .modal-box{background:#0c2219; border-color:rgba(233,196,106,.28);}
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation;}
   html,body{height:100%;}
@@ -745,6 +834,7 @@
   :root[data-theme="graphite"] .faq-modal .modal-box{background:#1c1e23;}
   :root[data-theme="padelpa"] .faq-modal .modal-box{background:#0d1a38;}
   :root[data-theme="pnb"] .faq-modal .modal-box{background:#0c1838;}
+  :root[data-theme="xmas"] .faq-modal .modal-box{background:#0c2219;}
   .faq-modal .modal-box p, .faq-modal .faq-list{color:var(--text);}
   /* The help / FAQ modal uses a plain proportional sans for its headings —
      Bebas Neue is condensed enough that at these sizes the headings read as
@@ -1058,10 +1148,10 @@ function saveState(){
 }
 
 const THEME_KEY = 'sterling_americano_theme_v1';
-const THEMES = ['default', 'graphite', 'sakura', 'padelpa', 'pnb'];
-const THEME_LABELS = {default:'Sterling', graphite:'Graphite', sakura:'Sakura', padelpa:'Padel Pa', pnb:'Padel & Brew'};
-const THEME_COLORS = {default:'#15201b', graphite:'#191b1f', sakura:'#0f0812', padelpa:'#050c1d', pnb:'#070d24'};
-let theme = THEMES.includes(localStorage.getItem(THEME_KEY)) ? localStorage.getItem(THEME_KEY) : 'default';
+const THEMES = ['xmas', 'default', 'graphite', 'sakura', 'padelpa', 'pnb'];
+const THEME_LABELS = {xmas:'Christmas', default:'Sterling', graphite:'Graphite', sakura:'Sakura', padelpa:'Padel Pa', pnb:'Padel & Brew'};
+const THEME_COLORS = {xmas:'#06120e', default:'#15201b', graphite:'#191b1f', sakura:'#0f0812', padelpa:'#050c1d', pnb:'#070d24'};
+let theme = THEMES.includes(localStorage.getItem(THEME_KEY)) ? localStorage.getItem(THEME_KEY) : 'xmas';
 // Mobile-only: leaderboard starts collapsed so the rounds (where scores are
 // actually entered) aren't pushed below a long player list. Desktop ignores
 // this entirely (sticky sidebar there instead) — see the lb-toggle CSS.
@@ -1152,6 +1242,7 @@ function openHelpModal(){
         <li><b>Round Robin</b> &mdash; a third format with fixed teams: 1&ndash;4 groups, games or points scoring, an <b>Overall</b> table of all teams and an optional playoff (quarterfinals, semifinals or final, plus a 3rd-place match).</li>
         <li><b>Fixed teams for Americano and Mexicano</b> &mdash; Team Americano and Team Mexicano keep the same pairs all tournament while opponents rotate or follow the standings.</li>
         <li><b>New podium</b> &mdash; a finished banner, a <b>Podium &amp; results</b> button and a pop-up with the top three plus the full final standings (and group tables / playoff results where played). Reopen the tournament from the banner, or just type a missed score.</li>
+        <li><b>Christmas theme</b> (December 2026) &mdash; deep pine, gold and cranberry with falling snow; now the default look.</li>
         <li><b>New themes</b> &mdash; <b>Padel Pa</b> and <b>Padel &amp; Brew</b>, and the theme picker is now one button with a list.</li>
         <li><b>Up to 72 players</b> in Americano and Mexicano (was 24), on up to 16 courts.</li>
         <li>A compact format picker, Mexicano <b>Shuffle</b> mode, fairer rests in Americano and planned-ahead rounds you can add later.</li>
@@ -1194,7 +1285,7 @@ function openHelpModal(){
       <p>There is no save button: everything is written straight to <b>this browser on this device</b> the instant you make it. It is <b>not</b> shared or synced &mdash; a friend opening the same link gets their own copy, and clearing browser data (or a private window) wipes it. To back up or move a tournament to another device, use <b>Export</b> (a JSON file) and <b>Import</b>.</p>
 
       <h4>Colour theme</h4>
-      <p>Tap the theme button at the top of the page and pick from the list: <b>Sterling</b> (the club&rsquo;s Sport &amp; Wellness palette), <b>Graphite</b> (deep-space grey with a dust of stars), <b>Sakura</b> (dark cherry blossom over a magenta nebula), <b>Padel Pa</b> (midnight cobalt with the community&rsquo;s logo) and <b>Padel &amp; Brew</b> (navy, beer amber and racket red with the Padel &amp; Brew logo). Your choice is remembered on this device.</p>
+      <p>Tap the theme button at the top of the page and pick from the list: <b>Christmas</b> (the default: deep pine night, gold and cranberry, with gently falling snow), <b>Sterling</b> (the club&rsquo;s Sport &amp; Wellness palette), <b>Graphite</b> (deep-space grey with a dust of stars), <b>Sakura</b> (dark cherry blossom over a magenta nebula), <b>Padel Pa</b> (midnight cobalt with the community&rsquo;s logo) and <b>Padel &amp; Brew</b> (navy, beer amber and racket red with the Padel &amp; Brew logo). Your choice is remembered on this device.</p>
 
       <p style="margin-top:20px;">This tool is free for everyone to use. If you'd like to say thanks, message the developer on Instagram: <a href="https://instagram.com/olegprachuk" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">instagram.com/olegprachuk</a></p>
     </div>
